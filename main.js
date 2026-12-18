@@ -561,6 +561,81 @@
     });
   }
 
+  /* ─── ETAPA A: guía de scroll, barra de progreso, aviso "Desliza" y brillo del cursor ─── */
+  const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function initScrollRail() {
+    const sections = Array.prototype.slice.call(document.querySelectorAll("section[data-rail][id]"));
+    if (sections.length < 3) return;
+    const rail = document.createElement("nav");
+    rail.className = "scroll-rail";
+    rail.setAttribute("aria-label", "Secciones de la página");
+    const links = sections.map(sec => {
+      const a = document.createElement("a");
+      a.href = "#" + sec.id;
+      a.innerHTML = "<span></span><i></i>";
+      a.querySelector("span").textContent = sec.getAttribute("data-rail");
+      a.setAttribute("aria-label", sec.getAttribute("data-rail"));
+      rail.appendChild(a);
+      return a;
+    });
+    document.body.appendChild(rail);
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const i = sections.indexOf(e.target);
+        links.forEach((a, j) => {
+          a.classList.toggle("is-active", j === i);
+          if (j === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(sec => io.observe(sec));
+  }
+
+  function initScrollProgress() {
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    const hints = document.querySelectorAll(".scroll-hint");
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const y = window.scrollY;
+      bar.style.setProperty("--scroll", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      hints.forEach(h => h.style.setProperty("--hint", Math.max(0, 1 - y / 220).toFixed(3)));
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  function initCursorGlow() {
+    if (prefersReducedMotion() || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty, running = false;
+    const tick = () => {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(tick);
+      else running = false;
+    };
+    window.addEventListener("pointermove", e => {
+      tx = e.clientX; ty = e.clientY;
+      glow.classList.add("is-on");
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
+  }
+
   /* ─── PESTAÑAS (página de la app) ───
      Sin JavaScript se ven todos los paneles; con JavaScript solo el activo.
      Flechas izquierda/derecha, Inicio y Fin mueven entre pestañas. */
@@ -598,7 +673,7 @@
   function initStickyCta() {
     const btn = document.querySelector("[data-sticky-cta]");
     if (!btn || !("IntersectionObserver" in window)) return;
-    const watched = ["inicio", "asesoria", "contacto"]
+    const watched = ["inicio", "asesoria", "contacto", "cierre"]
       .map(id => document.getElementById(id))
       .filter(Boolean);
     const visible = new Set();
@@ -1122,6 +1197,9 @@
     safe(initEntrevistaProgress, "initEntrevistaProgress");
     safe(initEntrevistaForm, "initEntrevistaForm");
     safe(initTabs, "initTabs");
+    safe(initScrollRail, "initScrollRail");
+    safe(initScrollProgress, "initScrollProgress");
+    safe(initCursorGlow, "initCursorGlow");
     safe(initStickyCta, "initStickyCta");
     safe(initCredits, "initCredits");
     safe(initCoverflow, "initCoverflow");

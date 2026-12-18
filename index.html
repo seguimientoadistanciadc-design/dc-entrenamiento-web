@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261117b" />
+  <link rel="stylesheet" href="styles.css?v=20261218" />
 </head>
 <body>
 
@@ -69,7 +69,7 @@
   <div class="nav-overlay" aria-hidden="true"></div>
 
   <!-- ─── HERO ─── -->
-  <section class="hero" id="inicio" aria-label="Presentación">
+  <section class="hero" id="inicio" aria-label="Presentación" data-rail="Inicio">
     <div class="hero-gradient" data-mouse-gradient aria-hidden="true"></div>
     <div class="hero-img-wrap" aria-hidden="true">
       <img src="assets/img/diego-3.jpg" alt="" class="hero-img" loading="eager" />
@@ -118,7 +118,7 @@
   </section>
 
   <!-- ─── ASESORÍA ─── -->
-  <section class="asesoria" id="asesoria" aria-labelledby="asesoria-heading">
+  <section class="asesoria" id="asesoria" aria-labelledby="asesoria-heading" data-rail="Asesoría">
     <div class="asesoria-inner">
       <div class="section-header reveal" data-reveal>
         <p class="section-kicker">01 — Servicios de asesoría</p>
@@ -221,7 +221,7 @@
   </section>
 
   <!-- ─── APP ─── -->
-  <section class="dcapp" id="app" aria-labelledby="app-heading">
+  <section class="dcapp" id="app" aria-labelledby="app-heading" data-rail="Ecosistema">
     <div class="orb-bg dcapp-orb" aria-hidden="true"></div>
     <div class="dcapp-inner">
       <div class="dcapp-copy">
@@ -266,7 +266,7 @@
   </section>
 
   <!-- ─── RECURSOS ─── -->
-  <section class="volumen" id="recursos" aria-labelledby="volumen-heading">
+  <section class="volumen" id="recursos" aria-labelledby="volumen-heading" data-rail="Volumen 1">
     <div class="orb-bg volumen-orb" aria-hidden="true"></div>
     <div class="volumen-inner">
       <div class="section-header reveal" data-reveal>
@@ -335,7 +335,7 @@
   </section>
 
   <!-- ─── RECURSOS GRATUITOS: CALCULADORA + PUBLICACIONES ─── -->
-  <section class="tool" id="herramienta" aria-labelledby="tool-heading">
+  <section class="tool" id="herramienta" aria-labelledby="tool-heading" data-rail="Recursos">
     <div class="tool-inner">
       <div class="section-header reveal" data-reveal>
         <p class="section-kicker">04 — Recursos gratuitos</p>
@@ -425,7 +425,7 @@
   </section>
 
   <!-- ─── SOBRE ─── -->
-  <section class="sobre" id="sobre" aria-labelledby="sobre-heading">
+  <section class="sobre" id="sobre" aria-labelledby="sobre-heading" data-rail="Sobre mí">
     <div class="orb-bg sobre-orb" aria-hidden="true"></div>
     <div class="sobre-inner">
       <div class="sobre-media reveal" data-reveal>
@@ -458,7 +458,7 @@
   </section>
 
   <!-- ─── CONTACTO ─── -->
-  <section class="contacto" id="contacto" aria-labelledby="contacto-heading">
+  <section class="contacto" id="contacto" aria-labelledby="contacto-heading" data-rail="Contacto">
     <div class="orb-bg contacto-orb" aria-hidden="true"></div>
     <div class="contacto-inner">
       <div class="contacto-text reveal" data-reveal>
@@ -530,6 +530,22 @@
         </button>
         <p class="form-note">Tiempo de respuesta habitual: menos de 24 horas.</p>
       </form>
+    </div>
+  </section>
+
+  <!-- ─── CIERRE ROJO ─── -->
+  <section class="cierre-rojo" id="cierre" aria-labelledby="cierre-heading">
+    <div class="cierre-rojo-inner reveal" data-reveal>
+      <div>
+        <p class="section-kicker">DC / Entrenamiento</p>
+        <h2 id="cierre-heading">Tu entrenamiento<br><em>empieza hoy.</em></h2>
+        <p class="cierre-rojo-sub">Asesoría basada en la evidencia y un ecosistema que mide cada serie. Elige tu plan o escríbeme y diseñamos tu programa.</p>
+        <div class="cierre-ctas">
+          <a href="#asesoria" class="btn btn--primary">Solicitar asesoría →</a>
+          <a href="https://wa.me/524433961316?text=Hola%20Diego%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20asesor%C3%ADa." target="_blank" rel="noopener" class="btn btn--ghost">Escríbeme por WhatsApp</a>
+        </div>
+      </div>
+      <img src="assets/img/logo.png" alt="" class="cierre-rojo-mark" width="256" height="257" loading="lazy" aria-hidden="true" />
     </div>
   </section>
 
@@ -719,6 +735,6 @@
   <script defer src="lib/ScrollTrigger.min.js"></script>
   <script defer src="lib/manifest.js"></script>
   <script defer src="auth.js?v=20260729g"></script>
-  <script defer src="main.js?v=20261117b"></script>
+  <script defer src="main.js?v=20261218"></script>
 </body>
 </html>

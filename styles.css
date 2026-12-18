@@ -1826,3 +1826,184 @@ textarea.mform-input { resize: vertical; min-height: 100px; line-height: 1.6; }
 .feature-chips--card { margin-top: auto; padding-top: 1.1rem; gap: 0.35rem; }
 .feature-chips--card li { font-size: 0.72rem; padding: 0.3rem 0.6rem; }
 .feature-chips-note { margin-top: 0.9rem; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris-claro); }
+
+/* ═══════════════════════════════════════════
+   ETAPA A — Lenguaje visual futurista
+   Botones tipo gel, vidrio con tornasol rojo→ámbar, guía de scroll,
+   barra de progreso, aviso "Desliza", brillo que sigue al cursor y
+   bloque rojo de cierre. Todo el movimiento se apaga con
+   prefers-reduced-motion.
+   ═══════════════════════════════════════════ */
+
+/* ─── Botones tipo gel ─── */
+.btn { border-radius: var(--radius-full); letter-spacing: 0.05em; }
+.btn--primary {
+  border-color: rgba(255,120,140,0.55);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.07) 46%, rgba(255,255,255,0) 54%),
+    linear-gradient(180deg, #ff3a5c 0%, #c8102e 58%, #9c0d2a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    inset 0 -8px 14px rgba(80,0,15,0.35),
+    0 10px 26px -10px rgba(200,16,46,0.85),
+    0 0 22px -6px rgba(255,51,88,0.55);
+  text-shadow: 0 1px 0 rgba(80,0,15,0.35);
+}
+.btn--primary:hover {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.09) 46%, rgba(255,255,255,0) 54%),
+    linear-gradient(180deg, #ff4d6b 0%, #d4143a 58%, #a30d25 100%);
+  border-color: rgba(255,140,160,0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -8px 14px rgba(80,0,15,0.3),
+    0 14px 34px -10px rgba(200,16,46,0.95),
+    0 0 34px -4px rgba(255,51,88,0.7);
+}
+.btn--ghost, .btn--service, .btn--service-mentoria, .btn--download {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 52%),
+    rgba(255,255,255,0.035);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 20px -12px rgba(0,0,0,0.8);
+}
+.btn--ghost:hover, .btn--service:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 0 0 1px rgba(200,16,46,0.4), 0 10px 26px -12px rgba(200,16,46,0.6); }
+.sticky-cta { border-radius: var(--radius-full); }
+
+/* ─── Vidrio con tornasol rojo → ámbar en las tarjetas grandes ─── */
+.service-card, .vol-offer, .tool-card, .bento-card { position: relative; isolation: isolate; overflow: hidden; }
+.service-card::before, .vol-offer::before, .tool-card::before, .bento-card::before {
+  content: ""; position: absolute; inset: -40%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(32% 32% at 28% 30%, rgba(255,51,88,0.16), transparent 70%),
+    radial-gradient(28% 28% at 72% 68%, rgba(255,160,60,0.10), transparent 70%);
+  opacity: 0.55; transition: opacity 0.4s;
+  animation: dc-tornasol 22s ease-in-out infinite alternate;
+}
+.service-card:hover::before, .vol-offer:hover::before, .tool-card:hover::before, .bento-card:hover::before { opacity: 1; }
+@keyframes dc-tornasol {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(-6%, 4%, 0) rotate(12deg) scale(1.08); }
+  100% { transform: translate3d(5%, -3%, 0) rotate(-8deg) scale(1.02); }
+}
+/* Borde que se enciende al pasar el cursor */
+.service-card:hover, .vol-offer:hover, .tool-card:hover, .bento-card:hover {
+  border-color: rgba(255,80,105,0.45);
+  box-shadow: var(--glass-shadow), 0 0 0 1px rgba(200,16,46,0.25), 0 20px 60px -30px rgba(200,16,46,0.6);
+}
+
+/* ─── Barra de progreso de lectura ─── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 110; pointer-events: none;
+  transform-origin: left center; transform: scaleX(var(--scroll, 0));
+  background: linear-gradient(90deg, #9c0d2a, #ff3358 60%, #ffb36b);
+  box-shadow: 0 0 10px rgba(255,51,88,0.7);
+}
+
+/* ─── Guía de scroll (puntos a la derecha, solo computadora) ─── */
+.scroll-rail { display: none; }
+@media (min-width: 1100px) and (hover: hover) {
+  .scroll-rail {
+    display: flex; flex-direction: column; gap: 0.9rem; align-items: flex-end;
+    position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 90;
+    padding: 0.9rem 0.55rem; border-radius: var(--radius-full);
+    background: rgba(13,13,13,0.45); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .scroll-rail::before {
+    content: ""; position: absolute; top: 1.2rem; bottom: 1.2rem; right: calc(0.55rem + 3.5px); width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(245,245,245,0.18), transparent);
+  }
+  .scroll-rail a {
+    position: relative; display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .scroll-rail a span {
+    position: absolute; right: 1.6rem; white-space: nowrap; padding: 0.3rem 0.6rem; border-radius: 6px;
+    background: rgba(13,13,13,0.85); border: 1px solid var(--glass-border);
+    opacity: 0; transform: translateX(6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+  }
+  .scroll-rail a:hover span, .scroll-rail a:focus-visible span { opacity: 1; transform: none; }
+  .scroll-rail a i {
+    position: relative; width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(245,245,245,0.28); transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+  }
+  .scroll-rail a.is-active i { background: var(--rojo); transform: scale(1.35); box-shadow: 0 0 0 4px rgba(200,16,46,0.18), 0 0 12px rgba(255,51,88,0.9); }
+  .scroll-rail a.is-active { color: var(--ink); }
+}
+
+/* ─── Aviso "Desliza" al pie del hero ─── */
+.scroll-hint {
+  position: absolute; left: 50%; bottom: 1.4rem; z-index: 4; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gris-claro); opacity: var(--hint, 1); pointer-events: none;
+}
+.scroll-hint i { width: 1px; height: 30px; background: linear-gradient(180deg, var(--rojo), transparent); animation: dc-hint 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes dc-hint { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1) translateY(10px); opacity: 0; } }
+@media (max-width: 768px), (max-height: 760px) { .scroll-hint { display: none; } }
+
+/* ─── Brillo rojo que sigue al cursor ─── */
+.cursor-glow {
+  position: fixed; left: 0; top: 0; z-index: 1; width: 520px; height: 520px; margin: -260px 0 0 -260px;
+  border-radius: 50%; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 0.5s;
+  background: radial-gradient(circle, rgba(255,51,88,0.10) 0%, rgba(255,120,60,0.04) 35%, transparent 65%);
+  will-change: transform;
+}
+.cursor-glow.is-on { opacity: 1; }
+
+/* ─── Bloque rojo de cierre ─── */
+.cierre-rojo {
+  position: relative; overflow: hidden; color: #fff;
+  padding: clamp(3.5rem, 8vw, 6rem) 5vw;
+  background:
+    linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    radial-gradient(60% 90% at 85% 50%, rgba(255,120,90,0.35), transparent 70%),
+    linear-gradient(135deg, #e0183f 0%, #c8102e 45%, #8f0b26 100%);
+}
+.cierre-rojo-inner {
+  position: relative; z-index: 2; max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: 3rem; align-items: center;
+}
+.cierre-rojo .section-kicker { color: rgba(255,255,255,0.8); }
+.cierre-rojo h2 {
+  font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 6vw, 4.6rem); color: #fff;
+}
+.cierre-rojo h2 em { font-style: italic; font-weight: 400; color: #120306; }
+.cierre-rojo p.cierre-rojo-sub { margin-top: 1.1rem; max-width: 46ch; font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,0.9); }
+.cierre-rojo .cierre-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+.cierre-rojo .btn--primary {
+  color: #fff; border-color: rgba(0,0,0,0.4);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 46%, rgba(255,255,255,0) 54%),
+    linear-gradient(180deg, #2a0a10 0%, #120306 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 14px 30px -12px rgba(0,0,0,0.8);
+  text-shadow: none;
+}
+.cierre-rojo .btn--ghost { color: #fff; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.08); }
+.cierre-rojo .btn--ghost:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,0.16); box-shadow: none; }
+.cierre-rojo-mark { justify-self: center; width: min(260px, 100%); filter: brightness(0); opacity: 0.82; animation: dc-flota 7s ease-in-out infinite; }
+@keyframes dc-flota { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+
+/* El cierre de la página de la app usa el mismo bloque */
+.dcapp-final.cierre-rojo { text-align: left; border-top: 0; }
+.dcapp-final.cierre-rojo .dcapp-orb { display: none; }
+.dcapp-final.cierre-rojo .section-heading { margin-bottom: 0; }
+.dcapp-final.cierre-rojo .section-sub { margin: 1.1rem 0 0; color: rgba(255,255,255,0.9); max-width: 46ch; }
+.dcapp-final.cierre-rojo .dcapp-ctas { justify-content: flex-start; margin-top: 2rem; }
+
+@media (max-width: 768px) {
+  .cierre-rojo-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .cierre-rojo-mark { order: -1; justify-self: start; width: 84px; }
+  .cierre-rojo .cierre-ctas .btn { flex: 1 1 auto; justify-content: center; }
+}
+
+/* ─── Movimiento reducido: sin animaciones ni efectos que se mueven ─── */
+@media (prefers-reduced-motion: reduce) {
+  .service-card::before, .vol-offer::before, .tool-card::before, .bento-card::before,
+  .scroll-hint i, .cierre-rojo-mark { animation: none; }
+  .cursor-glow { display: none; }
+}
