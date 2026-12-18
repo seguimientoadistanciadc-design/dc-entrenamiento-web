@@ -636,6 +636,30 @@
     document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
   }
 
+  /* ─── ETAPA B: línea de tiempo de "Cómo trabajamos" ───
+     La línea se llena mientras la franja cruza la pantalla y cada paso se
+     enciende al alcanzarlo. Con movimiento reducido aparece completa. */
+  function initTimeline() {
+    const list = document.querySelector(".proceso-list");
+    if (!list) return;
+    const items = Array.prototype.slice.call(list.querySelectorAll(".proceso-item"));
+    const paint = p => {
+      list.style.setProperty("--fill", p.toFixed(3));
+      items.forEach((it, i) => it.classList.toggle("is-reached", p >= (items.length > 1 ? i / (items.length - 1) : 0) - 0.001));
+    };
+    if (prefersReducedMotion()) { paint(1); return; }
+    let ticking = false;
+    const update = () => {
+      const r = list.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.45)));
+      paint(p);
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   /* ─── PESTAÑAS (página de la app) ───
      Sin JavaScript se ven todos los paneles; con JavaScript solo el activo.
      Flechas izquierda/derecha, Inicio y Fin mueven entre pestañas. */
@@ -1200,6 +1224,7 @@
     safe(initScrollRail, "initScrollRail");
     safe(initScrollProgress, "initScrollProgress");
     safe(initCursorGlow, "initCursorGlow");
+    safe(initTimeline, "initTimeline");
     safe(initStickyCta, "initStickyCta");
     safe(initCredits, "initCredits");
     safe(initCoverflow, "initCoverflow");

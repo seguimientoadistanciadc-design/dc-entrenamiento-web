@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261218b" />
+  <link rel="stylesheet" href="styles.css?v=20261218d" />
 </head>
 <body>
 
@@ -118,7 +118,7 @@
   </section>
 
   <!-- ─── ASESORÍA ─── -->
-  <section class="asesoria" id="asesoria" aria-labelledby="asesoria-heading" data-rail="Asesoría">
+  <section class="asesoria tema-claro" id="asesoria" aria-labelledby="asesoria-heading" data-rail="Asesoría">
     <div class="asesoria-inner">
       <div class="section-header reveal" data-reveal>
         <p class="section-kicker">01 — Servicios de asesoría</p>
@@ -223,44 +223,50 @@
   <!-- ─── APP ─── -->
   <section class="dcapp" id="app" aria-labelledby="app-heading" data-rail="Ecosistema">
     <div class="orb-bg dcapp-orb" aria-hidden="true"></div>
-    <div class="dcapp-inner">
-      <div class="dcapp-copy">
-        <div class="section-header reveal" data-reveal>
-          <p class="section-kicker">02 — Ecosistema DC Entrenamiento</p>
-          <h2 class="section-heading" id="app-heading">He desarrollado un ecosistema<br><em>de entrenamiento para ti.</em></h2>
-          <p class="section-sub">Un sistema propio que conecta tu programa, tu registro, tu técnica y tu recuperación en una app. Lo diseñé sobre la misma metodología con la que programo, para que cada ajuste de tu entrenamiento se base en datos. Incluido en tu asesoría.</p>
+    <div class="insignia reveal" data-reveal>
+      <div class="dcapp-inner">
+        <div class="dcapp-copy">
+          <div class="section-header reveal" data-reveal>
+            <span class="insignia-tag"><i></i>Incluido en tu asesoría</span>
+            <p class="section-kicker">02 — Ecosistema DC Entrenamiento</p>
+            <h2 class="section-heading" id="app-heading">He desarrollado un ecosistema<br><em>de entrenamiento para ti.</em></h2>
+            <p class="section-sub">Un sistema propio que conecta tu programa, tu registro, tu técnica y tu recuperación en una app. Lo diseñé sobre la misma metodología con la que programo, para que cada ajuste de tu entrenamiento se base en datos. Incluido en tu asesoría.</p>
+          </div>
+          <div class="dcapp-features reveal" data-reveal>
+            <p class="dcapp-features-title">Todo lo que incluye <span class="feature-chips-legend">· <i></i>Nuevo</span></p>
+            <ul class="feature-chips" role="list">
+              <li>Planificación por bloques</li>
+              <li>Registro serie por serie</li>
+              <li class="is-new">Semáforo de progreso</li>
+              <li class="is-new">RIR real vs indicado</li>
+              <li class="is-new">Cronómetro de descanso</li>
+              <li class="is-new">Kg o lb</li>
+              <li>Feedback de técnica en video</li>
+              <li>Cuestionarios de bienestar</li>
+              <li class="is-new">Avisos en tu celular</li>
+              <li class="is-new">Reporte mensual</li>
+              <li>Funciona sin señal</li>
+            </ul>
+          </div>
+          <div class="dcapp-ctas reveal" data-reveal>
+            <a href="app.html" class="btn btn--primary">Conocer el ecosistema →</a>
+            <a href="https://app.dcentrenamiento.com" class="btn btn--ghost">Entrar al ecosistema</a>
+          </div>
+          <p class="dcapp-note">Atletas y entrenadores entran con su correo. <a href="app.html#entrar">¿Cómo entro?</a></p>
         </div>
-        <ul class="dcapp-points reveal" data-reveal>
+        <div class="dcapp-visual reveal" data-reveal aria-hidden="true">
+          <figure class="dcapp-phone dcapp-phone--back"><img src="assets/img/app/sesion.webp" alt="" width="390" height="844" loading="lazy" decoding="async" /></figure>
+          <figure class="dcapp-phone"><img src="assets/img/app/inicio.webp" alt="" width="390" height="844" loading="lazy" decoding="async" /></figure>
+        </div>
+      </div>
+      <div class="insignia-strip">
+        <p class="insignia-strip-title">Lo que vives con el ecosistema</p>
+        <ul class="dcapp-points insignia-points" role="list">
           <li><span class="dcapp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg></span><div><strong>Planificación que te guía</strong><span>Tu bloque completo, semana a semana: siempre sabes qué sesión te toca y qué te falta.</span></div></li>
           <li><span class="dcapp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><div><strong>Sobrecarga progresiva medida</strong><span>Cada serie en verde, amarillo o rojo contra la vez anterior, y tu volumen de carga por ejercicio.</span></div></li>
           <li><span class="dcapp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 10l5-3v10l-5-3"/></svg></span><div><strong>Técnica revisada en video</strong><span>Corrijo tu ejecución sobre tu propio video: cámara lenta, ángulos, trazos y mi voz.</span></div></li>
           <li><span class="dcapp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M7 15l4-4 3 3 5-6"/></svg></span><div><strong>Autorregulación con datos</strong><span>Bienestar y fatiga medidos cada semana para ajustar volumen y descanso a tiempo.</span></div></li>
         </ul>
-        <div class="dcapp-features reveal" data-reveal>
-          <p class="dcapp-features-title">Todo lo que incluye <span class="feature-chips-legend">· <i></i>Nuevo</span></p>
-          <ul class="feature-chips" role="list">
-            <li>Planificación por bloques</li>
-            <li>Registro serie por serie</li>
-            <li class="is-new">Semáforo de progreso</li>
-            <li class="is-new">RIR real vs indicado</li>
-            <li class="is-new">Cronómetro de descanso</li>
-            <li class="is-new">Kg o lb</li>
-            <li>Feedback de técnica en video</li>
-            <li>Cuestionarios de bienestar</li>
-            <li class="is-new">Avisos en tu celular</li>
-            <li class="is-new">Reporte mensual</li>
-            <li>Funciona sin señal</li>
-          </ul>
-        </div>
-        <div class="dcapp-ctas reveal" data-reveal>
-          <a href="app.html" class="btn btn--primary">Conocer el ecosistema →</a>
-          <a href="https://app.dcentrenamiento.com" class="btn btn--ghost">Entrar al ecosistema</a>
-        </div>
-        <p class="dcapp-note">Atletas y entrenadores entran con su correo. <a href="app.html#entrar">¿Cómo entro?</a></p>
-      </div>
-      <div class="dcapp-visual reveal" data-reveal aria-hidden="true">
-        <figure class="dcapp-phone dcapp-phone--back"><img src="assets/img/app/sesion.webp" alt="" width="390" height="844" loading="lazy" decoding="async" /></figure>
-        <figure class="dcapp-phone"><img src="assets/img/app/inicio.webp" alt="" width="390" height="844" loading="lazy" decoding="async" /></figure>
       </div>
     </div>
   </section>
@@ -306,6 +312,15 @@
           <p class="vol-price-note">Pago único · Acceso de por vida</p>
           <button class="btn btn--primary btn--full vol-buy-btn" type="button" data-vol-buy="volumen-1">Comprar Volumen 1 →</button>
           <p class="vol-buy-sub">🔒 Pago seguro con Mercado Pago</p>
+        </div>
+        <div class="vol-offer-strip">
+          <p class="vol-offer-strip-title">Las 4 guías del Volumen 1</p>
+          <ol class="vol-offer-guides" role="list">
+            <li><span>N.º 01</span>División del entrenamiento</li>
+            <li><span>N.º 02</span>Volumen de entrenamiento</li>
+            <li><span>N.º 03</span>Proximidad al fallo</li>
+            <li><span>N.º 04</span>Selección de ejercicios</li>
+          </ol>
         </div>
       </div>
 
@@ -425,7 +440,7 @@
   </section>
 
   <!-- ─── SOBRE ─── -->
-  <section class="sobre" id="sobre" aria-labelledby="sobre-heading" data-rail="Sobre mí">
+  <section class="sobre tema-claro" id="sobre" aria-labelledby="sobre-heading" data-rail="Sobre mí">
     <div class="orb-bg sobre-orb" aria-hidden="true"></div>
     <div class="sobre-inner">
       <div class="sobre-media reveal" data-reveal>
@@ -735,6 +750,6 @@
   <script defer src="lib/ScrollTrigger.min.js"></script>
   <script defer src="lib/manifest.js"></script>
   <script defer src="auth.js?v=20260729g"></script>
-  <script defer src="main.js?v=20261218b"></script>
+  <script defer src="main.js?v=20261218d"></script>
 </body>
 </html>
